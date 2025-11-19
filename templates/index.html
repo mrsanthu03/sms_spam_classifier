@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SMS Spam Classifier — Demo</title>
+    <style>
+      body{font-family:Arial; padding:20px; max-width:800px; margin:auto}
+      textarea{width:100%;height:140px; font-family:monospace; font-size:14px}
+      button{padding:8px 16px;margin-top:8px}
+      .out{margin-top:12px;padding:10px;background:#f3f3f3;border-radius:6px; white-space:pre-wrap}
+      label{font-weight:bold}
+    </style>
+  </head>
+  <body>
+    <h2>SMS Spam Classifier — Demo</h2>
+    <label>Type/paste SMS text and press Predict</label><br/>
+    <textarea id="txt">Congratulations! You are the lucky winner of an iPhone 17 Pro. Claim now!</textarea><br/>
+    <button onclick="predict()">Predict</button>
+    <div class="out" id="out"></div>
+
+    <script>
+      async function predict(){
+        const t = document.getElementById('txt').value;
+        if(!t.trim()){ alert('Please enter text'); return; }
+        const res = await fetch('/predict', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({text: t})
+        });
+        const j = await res.json();
+        document.getElementById('out').innerText = JSON.stringify(j, null, 2);
+      }
+    </script>
+  </body>
+</html>
